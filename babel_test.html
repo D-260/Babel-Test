@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Babel Test</title>
+    <!-- React & ReactDOM -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <!-- Load Babel Standalone -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <textarea id="output1" placeholder="Enter Code here" rows="5" cols="40"></textarea>
+  <div id="output" style="white-space:pre; display: none;"></div>
+  <button onclick="clickfun()">Click</button>
+ <div id="root" style="border:1px solid #ccc; padding:10px; margin-top:10px;""></div>
+  <script type="text/babel">
+    function clickfun() {
+      const inputCode = document.getElementById('output1').value;
+      const result = Babel.transform(inputCode, { presets: ["env", "react"] });
+      document.getElementById('output').textContent = result.code;
+
+        const element = eval(result.code); 
+      const root = ReactDOM.createRoot(document.getElementById('root'));
+      root.render(element);
+    }
+  </script>
+</body>
+</html>
